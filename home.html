@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryWorld</title>
+    <link rel="stylesheet" href="styleHome.css" />
+  </head>
+  <body>
+    <header>
+      <h1>✨ DreamyDetours ✨</h1>
+      <p>Choose Your StoryWorld! ✨</p>
+    </header>
+
+    <main class="cards-container">
+       <button class="close-btn" id="closeBtn">&times;</button>
+      <div class="card friendship" onclick="selectAdventure('Friendship')">
+        <img src="assets/friendship.webp" alt="Friendship" height="200vh" />
+        <h2>Friendship</h2>
+        <p>
+          Join amazing friends on heartwarming adventures and learn about
+          sharing, caring, and being there for each other!
+        </p>
+        <button
+          class="start-btn"
+          id="friendship_story"
+          onclick="startAdventure()"
+        >
+          🚀 Start Story
+        </button>
+      </div>
+
+      <div class="card kindness" onclick="selectAdventure('Kindness')">
+        <img src="assets/kindness.jpg" alt="Kindness" height="200vh" />
+        <h2>Kindness</h2>
+        <p>
+          Discover the magical power of kindness through stories of helping
+          others and spreading joy wherever you go!
+        </p>
+        <button
+          class="start-btn"
+          id="Kindness_Story"
+          onclick="startAdventure()"
+        >
+          🚀 Start Story
+        </button>
+      </div>
+
+      <div class="card courage" onclick="selectAdventure('Courage')">
+        <img src="assets/courage.jpg" alt="Courage" height="200vh" />
+        <h2>Courage</h2>
+        <p>
+          Be brave and face exciting challenges! Learn that being courageous
+          means trying your best, even when scared.
+        </p>
+        <button class="start-btn" id="Courage_Story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+      <div class="card adventure" onclick="selectAdventure('adventure')">
+        <img src="assets/adventure.webp" alt="adventure" height="200vh" />
+        <h2>Adventure</h2>
+        <p>
+          Pack your backpack and get ready to explore! From hidden treasure maps
+          to secret castles, every step is a new surprise waiting for you!
+        </p>
+        <button
+          class="start-btn"
+          id="adventure_Story"
+          onclick="startAdventure()"
+        >
+          🚀 Start Story
+        </button>
+      </div>
+      <div class="card imagination" onclick="selectAdventure('imagination')">
+        <img src="assets/imagination.jpg" alt="imagination" height="200vh" />
+        <h2>Imagination</h2>
+        <p>
+          With imagination, you can travel to magical places, meet friendly
+          creatures, and create amazing stories— all inside your mind!
+        </p>
+        <button
+          class="start-btn"
+          id="imagination_Story"
+          onclick="startAdventure()"
+        >
+          🚀 Start Story
+        </button>
+      </div>
+    </main>
+
+    <script src="scriptHome.js"></script>
+  </body>
+</html>

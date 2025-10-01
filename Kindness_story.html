@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tara and the Big Lost Puppy</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(to right, #d16ba5, #86a8e7, #5ffbf1);
+  }
+  .story-container {
+    max-width: 650px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+  }
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+  }
+  .close-btn:hover { background: #dc2626; }
+  img { width: 80%; border-radius: 10px; margin-bottom: 20px; }
+  p { font-size: 18px; line-height: 1.5; margin: 15px 0; }
+  .page-number { font-size: 14px; color: gray; text-align: left; }
+  .continue-btn, .prev-btn {
+    background-color: #ff66b3; color: white; padding: 10px 20px;
+    font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px;
+  }
+  .continue-btn:hover, .prev-btn:hover { background-color: #ff4d99; }
+  .option-btn {
+    display: block; width: 100%; background: #f3f3f3; border: 1px solid #ccc;
+    border-radius: 8px; padding: 10px; margin: 8px 0; cursor: pointer; font-size: 16px;
+    text-align: left;
+  }
+  .option-btn:hover { background-color: #e2e2e2; }
+  .feedback { font-weight: bold; margin-top: 15px; font-size: 18px; }
+  .feedback-sub { font-size: 14px; display: block; margin-top: 5px; }
+  .correct { color: #1e8e3e; }
+  .correct-sub { color: #34c759; }
+  .wrong { color: #d93025; }
+  .wrong-sub { color: #f28b82; }
+  .voice-btn {
+    background: #3b82f6; color: white; padding: 8px 16px;
+    font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .voice-btn:hover { background: #2563eb; transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<div class="story-container" id="story">
+  <button class="close-btn" id="closeBtn">&times;</button>
+  <img src="assets/TaraPuppy.webp" alt="Tara and the Big Lost Puppy" style="width: 40%; height:auto;">
+  <p id="page1Text">One sunny afternoon, Tara was walking home from school when she saw a big, fluffy puppy sitting alone near the park gate. The puppy looked scared and was wagging its tail slowly.</p>
+  <div class="page-number">Page 1 of 5</div>
+  <button class="prev-btn" id="prevBtn" onclick="previous_Part()">← Previous</button>
+  <button class="continue-btn" onclick="second_Part()">Continue →</button>
+  <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+</div>
+
+<script>
+ 
+  let msg, isSpeaking = false, currentBtn = null;
+
+  function stopVoice() {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    if(currentBtn) currentBtn.innerText = "🔊 Voice";
+  }
+
+  function speak(text) {
+    stopVoice();
+    msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US"; msg.rate = 1; msg.pitch = 1;
+    msg.onend = () => { isSpeaking=false; if(currentBtn) currentBtn.innerText="🔊 Voice"; };
+    window.speechSynthesis.speak(msg);
+    isSpeaking=true; if(currentBtn) currentBtn.innerText="⏹ Stop";
+  }
+
+  function startVoice(btn) {
+    currentBtn = btn;
+    let currentText = document.querySelector("[id^='page']")?.innerText;
+    if(!currentText) return;
+    if(isSpeaking){ stopVoice(); } else { speak(currentText); }
+  }
+
+  // ----- Navigation -----
+  function previous_Part() { stopVoice(); window.location.href = "Kindness.html"; }
+  function first_Part() { stopVoice(); window.location.href = "Kindness_Story.html"; }
+
+  function second_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/tarapuppy2.webp" alt="Tara and puppy" style="width:30%; height:auto;">
+      <p id="page2Text">Tara knelt down. “Hello, little one. Where’s your home?” she asked. The puppy just barked softly. Tara decided to look for the puppy’s owner. She started walking through the park, the puppy following her closely.</p>
+      <div class="page-number">Page 2 of 5</div>
+      <button class="prev-btn" onclick="first_Part()">← Previous</button>
+      <button class="continue-btn" onclick="third_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function third_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page3Text">🤔 Think About It!</h2>
+      <p>What would be the best way for Tara to help the puppy?</p>
+      <button class="option-btn" onclick="checkAnswer(true)">🥤 Give the puppy water and keep it safe</button>
+      <button class="option-btn" onclick="checkAnswer(false)">🚶 Ignore the puppy</button>
+      <button class="option-btn" onclick="checkAnswer(false)">👮 Take it to the police or park guard</button>
+      <div id="feedback"></div>
+      <div class="page-number">Question 1 of 2</div>
+      <button class="prev-btn" onclick="second_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+    speak("What would be the best way for Tara to help the puppy? Choose the best answer.");
+  }
+
+  function checkAnswer(isCorrect) {
+    let feedbackDiv = document.getElementById("feedback");
+    stopVoice();
+    if(isCorrect){
+      feedbackDiv.innerHTML = `<div class="feedback correct">😊 Correct!<span class="feedback-sub correct-sub">Tara kept the puppy safe.</span></div>`;
+      speak("Correct! Tara kept the puppy safe.");
+      setTimeout(() => { fourth_Part(); }, 2000);
+    } else {
+      feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Remember, Tara wanted to help the puppy.</span></div>`;
+      speak("Oops! Try again. Remember, Tara wanted to help the puppy.");
+    }
+  }
+
+  function fourth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/drinkWater.jpg" alt="Tara giving water" style="width:50%;">
+      <p id="page4Text">Tara gave the puppy water. Then she asked people in the park if they had seen its owner. No one had.</p>
+      <div class="page-number">Page 3 of 5</div>
+      <button class="prev-btn" onclick="third_Part()">← Previous</button>
+      <button class="continue-btn" onclick="fifth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function fifth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/RohanPuppy.jpg" alt="Rohan arrives" style="width:40%; height:auto;">
+      <p id="page5Text">Her friend Rohan came running. “You found a puppy! Let’s find its owner,” he suggested. They asked people and finally found a little girl crying. “My puppy Max ran away!” she sobbed.</p>
+      <div class="page-number">Page 4 of 5</div>
+      <button class="prev-btn" onclick="fourth_Part()">← Previous</button>
+      <button class="continue-btn" onclick="sixth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function sixth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page6Text">🤔 Think About It!</h2>
+      <p>What should Tara and Rohan do?</p>
+      <button class="option-btn" onclick="checkAnswer1(false)">🐶 Keep the puppy</button>
+      <button class="option-btn" onclick="checkAnswer1(true)">🤝 Return the puppy to the girl</button>
+      <button class="option-btn" onclick="checkAnswer1(false)">💰 Ask for reward</button>
+      <div id="feedback1"></div>
+      <div class="page-number">Question 2 of 2</div>
+      <button class="prev-btn" onclick="fifth_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+    speak("What should Tara and Rohan do? Choose the best answer.");
+  }
+
+  function checkAnswer1(isCorrect) {
+    let feedbackDiv = document.getElementById("feedback1");
+    stopVoice();
+    if(isCorrect){
+      feedbackDiv.innerHTML = `<div class="feedback correct">😊 Correct! <span class="feedback-sub correct-sub">Tara and Rohan made the girl happy.</span></div>`;
+      speak("Correct! Tara and Rohan made the girl happy.");
+      setTimeout(() => { seventh_Part(); }, 2000);
+    } else {
+      feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Remember, Tara wanted to help the puppy.</span></div>`;
+      speak("Oops! Try again. Remember, Tara wanted to help the puppy.");
+    }
+  }
+
+  function seventh_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/TaraRohanPuppy.jpg" alt="Friends happy" style="width:50%;">
+      <p id="page7Text">Tara and Rohan returned Max. The little girl smiled. They all played together before heading home.</p>
+      <div class="page-number">Page 5 of 5</div>
+      <button class="prev-btn" onclick="sixth_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+      <button class="continue-btn" onclick="eight_Part()" id="end_Story">End →</button>
+    `;
+  }
+
+  function eight_Part() { stopVoice(); window.location.href="kind_story_end.html"; }
+
+  document.addEventListener("click", function(e){
+    if(e.target && e.target.id==="closeBtn") { stopVoice(); window.location.href="home.html"; }
+  });
+</script>
+
+</body>
+</html>

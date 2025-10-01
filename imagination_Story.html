@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Adventure of Imagination</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(to right, #d16ba5, #86a8e7, #5ffbf1);
+    }
+    .story-container {
+      max-width: 650px;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      font-size: 20px;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+    .close-btn:hover { background: #dc2626; }
+    img { width: 80%; border-radius: 10px; margin-bottom: 20px; }
+    p { font-size: 18px; line-height: 1.5; margin: 15px 0; }
+    .page-number { font-size: 14px; color: gray; text-align: left; }
+    .continue-btn, .prev-btn {
+      background-color: #ff66b3; color: white; padding: 10px 20px;
+      font-size: 16px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px;
+    }
+    .continue-btn:hover, .prev-btn:hover { background-color: #ff4d99; }
+    .option-btn {
+      display: block; width: 100%; background: #f3f3f3; border: 1px solid #ccc;
+      border-radius: 8px; padding: 10px; margin: 8px 0; cursor: pointer; font-size: 16px; text-align: left;
+    }
+    .option-btn:hover { background-color: #e2e2e2; }
+    .feedback { font-weight: bold; margin-top: 15px; font-size: 18px; }
+    .feedback-sub { font-size: 14px; display: block; margin-top: 5px; }
+    .correct { color: #1e8e3e; } .correct-sub { color: #34c759; }
+    .wrong { color: #d93025; } .wrong-sub { color: #f28b82; }
+    .voice-btn {
+      background: #3b82f6; color: white; padding: 8px 16px;
+      font-size: 16px; border: none; border-radius: 8px; cursor: pointer;
+      margin-top: 10px; transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .voice-btn:hover { background: #2563eb; transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+<div class="story-container" id="story">
+  <button class="close-btn" id="closeBtn">&times;</button>
+  <img src="assets/saraWindow.webp" alt="Sara near the window" style="width: 40%; height: auto;">
+  <p id="page1Text">One rainy afternoon, Sara sat by the window, feeling a little bored. Suddenly, she looked at the big cardboard box in the corner of her room. An idea popped into her head — “I’ll make a rocket!”</p>
+  <div class="page-number">Page 1 of 5</div>
+  <button class="prev-btn" onclick="previous_Part()">← Previous</button>
+  <button class="continue-btn" onclick="second_Part()">Continue →</button>
+  <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+</div>
+
+<script>
+  let isSpeaking = false;
+  let msg;
+  let currentBtn = null;
+
+  function stopVoice() {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    if (currentBtn) currentBtn.innerText = "🔊 Voice";
+  }
+
+  function speak(text) {
+    msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US";
+    msg.rate = 1;
+    msg.pitch = 1;
+    msg.onend = () => { isSpeaking = false; if (currentBtn) currentBtn.innerText = "🔊 Voice"; };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(msg);
+  }
+
+  function startVoice(btn) {
+    currentBtn = btn;
+    if (isSpeaking) stopVoice();
+    else {
+      let currentText = document.querySelector("[id^='page']")?.innerText || document.querySelector("p")?.innerText;
+      if (currentText) { isSpeaking = true; btn.innerText = "⏹ Stop"; speak(currentText); }
+    }
+  }
+
+  function previous_Part() { stopVoice(); window.location.href = "imagination.html"; }
+  function first_Part() { stopVoice(); window.location.href = "imagination_Story.html"; }
+
+  function second_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/sararocket.webp" alt="Sara and rocket" style="width: 30%; height:auto;">
+      <p id="page2Text">She cut out windows, drew colorful buttons with crayons, and put on her shiny paper hat. In her mind, the cardboard box wasn’t just a box anymore — it was a real rocket ship! “Three, two, one… blast off!” she shouted. In her imagination, the rocket zoomed past stars and shiny planets.</p>
+      <div class="page-number">Page 2 of 5</div>
+      <button class="prev-btn" onclick="first_Part()">← Previous</button>
+      <button class="continue-btn" onclick="third_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function third_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page3Text">🤔 Think About It!</h2>
+      <p>Where did Sara’s rocket take her?</p>
+      <button class="option-btn" onclick="checkAnswer(true)">🪐 To the stars and planets</button>
+      <button class="option-btn" onclick="checkAnswer(false)">🛏️ Just to her bed</button>
+      <button class="option-btn" onclick="checkAnswer(false)">🏫 Back to school</button>
+      <div id="feedback"></div>
+      <div class="page-number">Question 1 of 2</div>
+      <button class="prev-btn" onclick="second_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function checkAnswer(isCorrect) {
+    const feedbackDiv = document.getElementById("feedback");
+    if (isCorrect) {
+      feedbackDiv.innerHTML = `<div class="feedback correct">😊 That’s right!<span class="feedback-sub correct-sub">Sara’s imagination took her far away to the stars and planets.</span></div>`;
+      speak("That’s right! Sara’s imagination took her far away to the stars and planets.");
+      setTimeout(fourth_Part, 2000);
+    } else {
+      feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Remember, imagination is like magic.</span></div>`;
+    }
+  }
+
+  function fourth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/saraCandy.jpg" alt="Candy planet" style="width: 50%;">
+      <p id="page4Text">Sara landed on a planet made of candy canes and chocolate rivers. Friendly marshmallow creatures waved at her and gave her a golden star as a gift.</p>
+      <div class="page-number">Page 3 of 5</div>
+      <button class="prev-btn" onclick="third_Part()">← Previous</button>
+      <button class="continue-btn" onclick="fifth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function fifth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/saracandy2.webp" alt="Sara enjoying" style="width: 40%; height:auto;">
+      <p id="page5Text">Sara laughed and said, “This is the best adventure ever!”</p>
+      <div class="page-number">Page 4 of 5</div>
+      <button class="prev-btn" onclick="fourth_Part()">← Previous</button>
+      <button class="continue-btn" onclick="sixth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function sixth_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page6Text">🤔 Think About It!</h2>
+      <p>How did Sara travel to the candy planet?</p>
+      <button class="option-btn" onclick="checkAnswer1(true)">🚀 By using her imagination</button>
+      <button class="option-btn" onclick="checkAnswer1(false)">🚲 By riding a bicycle</button>
+      <button class="option-btn" onclick="checkAnswer1(false)">🚖 By taking a taxi</button>
+      <div id="feedback1"></div>
+      <div class="page-number">Question 2 of 2</div>
+      <button class="prev-btn" onclick="fifth_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+  }
+
+  function checkAnswer1(isCorrect) {
+    const feedbackDiv = document.getElementById("feedback1");
+    if (isCorrect) {
+      feedbackDiv.innerHTML = `<div class="feedback correct">😊 Perfect!<span class="feedback-sub correct-sub">She used her imagination to turn a cardboard box into a spaceship and travel to the candy planet.</span></div>`;
+      setTimeout(seventh_Part, 2000);
+    } else {
+      feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Remember, imagination is powerful — it can transform ordinary things into something magical.</span></div>`;
+    }
+  }
+
+  function seventh_Part() {
+    stopVoice();
+    document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/momSara.jpeg" alt="Sara back home" style="width: 40%;">
+      <p id="page7Text">When the rain stopped, Sara stepped out of her rocket box with the golden star in her hand. Her mom asked, “Where did you go?” Sara grinned, “To space, with my imagination!”</p>
+      <div class="page-number">Page 5 of 5</div>
+      <button class="prev-btn" onclick="sixth_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+      <button class="continue-btn" onclick="eight_Part()" id="end_Story">End →</button>
+    `;
+  }
+
+  function eight_Part() { stopVoice(); window.location.href = "imagination_Story_end.html"; }
+
+  document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === "closeBtn") { stopVoice(); window.location.href = "home.html"; }
+  });
+</script>
+</body>
+</html>

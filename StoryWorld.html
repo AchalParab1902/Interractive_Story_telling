@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoryWorld</title>
+    <link rel="stylesheet" href="./StoryWorld_files/styleHome.css">
+  </head>
+  <body>
+    <header>
+      <h1>✨ DreamyDetours ✨</h1>
+      <p>Choose Your StoryWorld! ✨</p>
+    </header>
+
+    <main class="cards-container">
+       <button class="close-btn" id="closeBtn">×</button>
+      <div class="card friendship" onclick="selectAdventure(&#39;Friendship&#39;)">
+        <img src="./StoryWorld_files/friendship.webp" alt="Friendship" height="200vh">
+        <h2>Friendship</h2>
+        <p>
+          Join amazing friends on heartwarming adventures and learn about
+          sharing, caring, and being there for each other!
+        </p>
+        <button class="start-btn" id="friendship_story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+
+      <div class="card kindness" onclick="selectAdventure(&#39;Kindness&#39;)">
+        <img src="./StoryWorld_files/kindness.jpg" alt="Kindness" height="200vh">
+        <h2>Kindness</h2>
+        <p>
+          Discover the magical power of kindness through stories of helping
+          others and spreading joy wherever you go!
+        </p>
+        <button class="start-btn" id="Kindness_Story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+
+      <div class="card courage" onclick="selectAdventure(&#39;Courage&#39;)">
+        <img src="./StoryWorld_files/courage.jpg" alt="Courage" height="200vh">
+        <h2>Courage</h2>
+        <p>
+          Be brave and face exciting challenges! Learn that being courageous
+          means trying your best, even when scared.
+        </p>
+        <button class="start-btn" id="Courage_Story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+      <div class="card adventure" onclick="selectAdventure(&#39;adventure&#39;)">
+        <img src="./StoryWorld_files/adventure.webp" alt="adventure" height="200vh">
+        <h2>Adventure</h2>
+        <p>
+          Pack your backpack and get ready to explore! From hidden treasure maps
+          to secret castles, every step is a new surprise waiting for you!
+        </p>
+        <button class="start-btn" id="adventure_Story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+      <div class="card imagination" onclick="selectAdventure(&#39;imagination&#39;)">
+        <img src="./StoryWorld_files/imagination.jpg" alt="imagination" height="200vh">
+        <h2>Imagination</h2>
+        <p>
+          With imagination, you can travel to magical places, meet friendly
+          creatures, and create amazing stories— all inside your mind!
+        </p>
+        <button class="start-btn" id="imagination_Story" onclick="startAdventure()">
+          🚀 Start Story
+        </button>
+      </div>
+    </main>
+
+    <script src="./StoryWorld_files/scriptHome.js.download"></script>
+  <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>

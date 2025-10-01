@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aarav and the Hidden Treasure Map</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(to right, #d16ba5, #86a8e7, #5ffbf1);
+      }
+      .story-container {
+        max-width: 650px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        position: relative;
+      }
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: #ef4444;
+        color: white;
+        border: none;
+        font-size: 20px;
+        font-weight: bold;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+      }
+      .close-btn:hover {
+        background: #dc2626;
+      }
+      img {
+        width: 80%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      p {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 15px 0;
+      }
+      .page-number {
+        font-size: 14px;
+        color: gray;
+        text-align: left;
+      }
+      .continue-btn,
+      .prev-btn {
+        background-color: #ff66b3;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+      .continue-btn:hover,
+      .prev-btn:hover {
+        background-color: #ff4d99;
+      }
+      .option-btn {
+        display: block;
+        width: 100%;
+        background: #f3f3f3;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 8px 0;
+        cursor: pointer;
+        font-size: 16px;
+        text-align: left;
+      }
+      .option-btn:hover {
+        background-color: #e2e2e2;
+      }
+      .feedback {
+        font-weight: bold;
+        margin-top: 15px;
+        font-size: 18px;
+      }
+      .feedback-sub {
+        font-size: 14px;
+        display: block;
+        margin-top: 5px;
+      }
+      .correct {
+        color: #1e8e3e;
+      }
+      .correct-sub {
+        color: #34c759;
+      }
+      .wrong {
+        color: #d93025;
+      }
+      .wrong-sub {
+        color: #f28b82;
+      }
+      .voice-btn {
+        background: #3b82f6;
+        color: white;
+        padding: 8px 16px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .voice-btn:hover {
+        background: #2563eb;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="story-container" id="story">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img
+        src="assets/foundMap.jpg"
+        alt="Aarav finds the map"
+        style="width: 50%; height: auto"
+      />
+      <p id="page1Text">
+        One sunny morning, Aarav was playing in his backyard when he found
+        something under a pile of leaves — it was an old, crumpled map!
+      </p>
+      <div class="page-number">Page 1 of 5</div>
+      <button class="prev-btn" onclick="previous_Part()">← Previous</button>
+      <button class="continue-btn" onclick="second_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    </div>
+
+    <script>
+      
+      let msg,
+        isSpeaking = false,
+        currentBtn = null;
+
+      function stopVoice() {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        if (currentBtn) currentBtn.innerText = "🔊 Voice";
+      }
+
+      function speak(text) {
+        stopVoice();
+        msg = new SpeechSynthesisUtterance(text);
+        msg.lang = "en-US";
+        msg.rate = 1;
+        msg.pitch = 1;
+        msg.onend = () => {
+          isSpeaking = false;
+          if (currentBtn) currentBtn.innerText = "🔊 Voice";
+        };
+        window.speechSynthesis.speak(msg);
+        isSpeaking = true;
+        if (currentBtn) currentBtn.innerText = "⏹ Stop";
+      }
+
+      function startVoice(btn) {
+        currentBtn = btn;
+        let currentText = document.querySelector("[id^='page']")?.innerText;
+        if (!currentText) return;
+        if (isSpeaking) {
+          stopVoice();
+        } else {
+          speak(currentText);
+        }
+      }
+
+      function previous_Part() {
+        stopVoice();
+        window.location.href = "adventure.html";
+      }
+      function first_Part() {
+        stopVoice();
+        window.location.href = "adventure_Story.html";
+      }
+
+      function second_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/aaravBagPack.jpg" style="width:40%; height:auto;">
+      <p id="page2Text">The map had a big red X marked near the forest. Aarav’s eyes sparkled. “Wow! A treasure map!” he whispered. He packed his small backpack with water and snacks and set off on his little adventure.</p>
+      <div class="page-number">Page 2 of 5</div>
+      <button class="prev-btn" onclick="first_Part()">← Previous</button>
+      <button class="continue-btn" onclick="third_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+      }
+
+      function third_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page3Text">🤔 Think About It!</h2>
+      <p>What should Aarav do after finding the map?</p>
+      <button class="option-btn" onclick="checkAnswer(false)">🛏️ Throw it away and go back to bed</button>
+      <button class="option-btn" onclick="checkAnswer(true)">🏃 Pack his bag and follow the map</button>
+      <button class="option-btn" onclick="checkAnswer(false)">📺 Sit and watch cartoons</button>
+      <div id="feedback"></div>
+      <div class="page-number">Question 1 of 2</div>
+      <button class="prev-btn" onclick="second_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+        speak(
+          "What should Aarav do after finding the map? Choose the best answer."
+        );
+      }
+
+      function checkAnswer(isCorrect) {
+        let feedbackDiv = document.getElementById("feedback");
+        stopVoice();
+        if (isCorrect) {
+          feedbackDiv.innerHTML = `<div class="feedback correct">✅ Correct!<span class="feedback-sub correct-sub"> Aarav shows courage and curiosity by exploring the map.</span></div>`;
+          speak(
+            "Correct! Aarav shows courage and curiosity by exploring the map."
+          );
+          setTimeout(fourth_Part, 2000);
+        } else {
+          feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Remember, adventures are about trying new things and being brave.</span></div>`;
+          speak(
+            "Oops! Try again. Remember, adventures are about trying new things and being brave."
+          );
+        }
+      }
+
+      function fourth_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/excitedArrav.jpg" style="width:50%;">
+      <p id="page4Text">Aarav walked along the path shown on the map. He crossed a tiny bridge and came to a big rock. The map showed an arrow pointing behind it. Aarav felt excited and a little nervous.</p>
+      <div class="page-number">Page 3 of 5</div>
+      <button class="prev-btn" onclick="third_Part()">← Previous</button>
+      <button class="continue-btn" onclick="fifth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+      }
+
+      function fifth_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/woodenBox.webp" style="width:50%; height:auto;">
+      <p id="page5Text">Behind the rock, he found a small wooden box covered in mud. Inside were shiny marbles, a toy compass, and a golden badge that said “Explorer”. Aarav shouted, “I found the treasure!”</p>
+      <div class="page-number">Page 4 of 5</div>
+      <button class="prev-btn" onclick="fourth_Part()">← Previous</button>
+      <button class="continue-btn" onclick="sixth_Part()">Continue →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+      }
+
+      function sixth_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h2 id="page6Text">🤔 Think About It!</h2>
+      <p>How should Aarav feel after finding the treasure?</p>
+      <button class="option-btn" onclick="checkAnswer1(true)">😀 Happy and proud of his adventure</button>
+      <button class="option-btn" onclick="checkAnswer1(false)">😢 Sad because it’s small</button>
+      <button class="option-btn" onclick="checkAnswer1(false)">😴 Sleepy and bored</button>
+      <div id="feedback1"></div>
+      <div class="page-number">Question 2 of 2</div>
+      <button class="prev-btn" onclick="fifth_Part()">← Previous</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+        speak(
+          "How should Aarav feel after finding the treasure? Choose the best answer."
+        );
+      }
+
+      function checkAnswer1(isCorrect) {
+        let feedbackDiv = document.getElementById("feedback1");
+        stopVoice();
+        if (isCorrect) {
+          feedbackDiv.innerHTML = `<div class="feedback correct">✅ Correct!<span class="feedback-sub correct-sub"> Aarav felt proud and happy about his adventure.</span></div>`;
+          speak("Correct! Aarav felt proud and happy about his adventure.");
+          setTimeout(seventh_Part, 2000);
+        } else {
+          feedbackDiv.innerHTML = `<div class="feedback wrong">😅 Oops! Try again!<span class="feedback-sub wrong-sub">Adventures should make you feel excited and happy.</span></div>`;
+          speak(
+            "Oops! Try again. Adventures should make you feel excited and happy."
+          );
+        }
+      }
+
+      function seventh_Part() {
+        stopVoice();
+        document.getElementById("story").innerHTML = `
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <img src="assets/talkParent.jpg" style="width:50%;">
+      <p id="page7Text">Aarav ran home and showed his parents. They smiled and said, “You are our brave little explorer!” Aarav learned that adventures are not just about treasures, but about the courage to explore and discover new things.</p>
+      <div class="page-number">Page 5 of 5</div>
+      <button class="prev-btn" onclick="sixth_Part()">← Previous</button>
+      <button class="continue-btn" onclick="eight_Part()" id="end_Story">End →</button>
+      <button class="voice-btn" onclick="startVoice(this)">🔊 Voice</button>
+    `;
+      }
+
+      function eight_Part() {
+        stopVoice();
+        window.location.href = "adventure_Story_end.html";
+      }
+
+     
+      document.addEventListener("click", (e) => {
+        if (e.target && e.target.id === "closeBtn") {
+          stopVoice();
+          window.location.href = "home.html";
+        }
+      });
+    </script>
+  </body>
+</html>

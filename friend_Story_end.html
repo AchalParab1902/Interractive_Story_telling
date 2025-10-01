@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The End</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f8f9fa;
+            padding: 20px;
+      background: linear-gradient(to right, #d16ba5, #86a8e7, #5ffbf1);
+
+        }
+        .end-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+         .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            width: 30px;
+            height: 30px;
+            /* border-radius: 50%; */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #dc2626;
+        }
+
+        h1 {
+            color: green;
+            font-size: 2rem;
+        }
+        .highlight {
+            background: #f1f3f4;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .read-again {
+            display: inline-block;
+            background-color: #4dabf7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .read-again:hover {
+            background-color: #339af0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="end-container">
+     <button class="close-btn" id="closeBtn">&times;</button>
+    <h1>🎉 The End! 🎉</h1>
+    <p id="congrats-text"></p>
+
+    <div class="highlight">💖 Friends help each other and make every day brighter. 💖</div>
+
+    <p id="remember-text"></p>
+
+    <a href="Friendship.html" class="read-again">🔄 Read Again</a>
+</div>
+
+<script>
+    let playerName = localStorage.getItem("playerName") || "Friend";
+    document.getElementById("congrats-text").innerText =
+        "Fantastic! 🌟 You helped Meera and Ravi discover that helping others makes friendship stronger!";
+    document.getElementById("remember-text").innerText =
+        " Remember, Friend The best friends are those who make the world a little brighter 🌟 for everyone! ";
+
+         document.getElementById("closeBtn").addEventListener("click", function() {
+            window.location.href = "home.html"; // Change to your home page path
+        });
+</script>
+
+</body>
+</html>
